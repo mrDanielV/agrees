@@ -14,7 +14,9 @@ export function TextField({ label, error, ...props }: TextFieldProps) {
         <input
           className="text-base p-2.5 block w-full flex-1 rounded-md border border-gray-300 bg-white
                    outline-none shadow-sm transition-colors
-                   focus:border-sber-green focus:ring-2 focus:ring-sber-green"
+                   focus:border-sber-green focus:ring-2 focus:ring-sber-green
+                   disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400
+                   "
           {...props} 
         />
         

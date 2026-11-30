@@ -34,3 +34,20 @@ export type BlockItem = {
   code: AcceptType;
   name: string;
 };
+
+// Условиный объект адреса DaData
+export type DadataAddress = {
+  code: string;
+  name: string;
+  full: string;
+  short: string;
+  cdiData: {
+    postal_code: string;
+    country: string;
+    country_iso_code: string;
+    region: string;
+    city: string;
+    street: string;
+    house: string;
+  };
+};

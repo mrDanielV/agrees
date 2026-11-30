@@ -9,9 +9,10 @@ type MaskedFieldProps = {
   pchar?:string;
   onChange?: (value: string) => void;
   error?: string;
+  disabled?:boolean;
 };
 
-export function MaskedField({ label, mask, placeholder, pchar, value, onChange, error }: MaskedFieldProps) {
+export function MaskedField({ label, mask, placeholder, pchar, value, onChange, error, disabled }: MaskedFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
 
   return (
@@ -21,15 +22,17 @@ export function MaskedField({ label, mask, placeholder, pchar, value, onChange, 
         <IMaskInput
           mask={mask}
           value={value || ''}
-          onAccept={(val) => onChange?.(val)} // Передаем отформатированное значение
+          onAccept={(val) => onChange?.(val || '')}
           lazy={!isFocused}
           placeholder={isFocused ? '' : (placeholder || '')}
           placeholderChar={pchar}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
+          disabled={disabled}
           className="text-base p-2.5 block w-full flex-1 rounded-md border border-gray-300 bg-white
                    outline-none shadow-sm transition-colors
                    focus:border-sber-green focus:ring-2 focus:ring-sber-green
+                   disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400
                    "
         />
         

@@ -65,16 +65,21 @@ export function DateField({ label, value, placeholder, onChange, error, ...props
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           onAccept={(val) => onChange?.(val)} // Передаем отформатированное значение
+          disabled={props.disabled}
           className="text-base p-2.5 block w-full flex-1 rounded-md border border-gray-300 bg-white
                    outline-none shadow-sm transition-colors
                    focus:border-sber-green focus:ring-2 focus:ring-sber-green
+                   disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400
                    "
         />
 
         {/* «кнопка» с иконкой календаря */}
-        <div className="
+        <button className="
               cursor-pointer absolute inset-y-0 right-0 flex w-[46px] items-center 
-              justify-center rounded-r-md border-l border-gray-300 bg-sber-green"
+              justify-center rounded-r-md border-l border-gray-300 bg-sber-green
+              disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-sber-green disabled:hover:shadow-none
+              "
+            disabled={props.disabled}
             onClick={(e) => {
               e.stopPropagation(); // <-- чтобы клик не уходил на инпут
               setIsOpen(!isOpen);
@@ -84,7 +89,7 @@ export function DateField({ label, value, placeholder, onChange, error, ...props
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M8 3v4M16 3v4M3 10h18" />
           </svg>
-        </div>
+        </button>
 
         {/* пикер */}
         {isOpen && (

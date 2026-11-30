@@ -20,7 +20,9 @@ export function SelectField({ label, options, error, ...props }: SelectFieldProp
         <select 
           className="
               text-base appearance-none py-2 pl-2.5 pr-10 block w-full rounded-md border border-gray-300 bg-white 
-              focus:border-sber-green focus:ring-2 focus:ring-sber-green outline-none cursor-pointer"
+              focus:border-sber-green focus:ring-2 focus:ring-sber-green outline-none cursor-pointer
+              disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400
+              "
           {...props}
         >
           {options.map((opt) => (

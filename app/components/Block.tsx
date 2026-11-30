@@ -34,16 +34,16 @@ export function Block({code, name, isOpen, onToggle, onToast, isSigned, initData
                     </svg>
                 </div>
             </div>
-            {isOpen && (
-                <div className="p-6 text-lg min-h-20">
-                    {code == 'edo' && (
-                        <Edo onToast={onToast} isSigned={isSigned} />
-                    )}
-                    {code == 'personal' && (
-                        <Personal onToast={onToast} isSigned={isSigned} initData={initData} />
-                    )}
-                </div>
-            )}
+
+            <div className={`p-6 text-lg min-h-20 ${isOpen ? '' : 'hidden'}`}>
+                {code == 'edo' && (
+                    <Edo onToast={onToast} isSigned={isSigned} />
+                )}
+                {code == 'personal' && (
+                    <Personal onToast={onToast} isSigned={isSigned} initData={initData} />
+                )}
+            </div>
+            
         </div>
     )
 }
