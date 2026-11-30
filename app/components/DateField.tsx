@@ -1,15 +1,15 @@
-
 import { useState, useEffect, useRef } from "react";
 import { IMaskInput } from 'react-imask';
 import { DayPickerCmp } from '../components/DayPickerCmp'
 import { parse } from 'date-fns';
 
 type DateFieldProps = {
-  label: string;
+  label?: string;
   value?: string;
   placeholder?: string;
   onChange?: (value: string) => void;
   error?: string;
+  disabled?: boolean;
   // ...
 };
 

@@ -4,11 +4,13 @@ type SelectOption = {
 };
 
 type SelectFieldProps = {
-  label: string;
+  label?: string;
   options: SelectOption[];
   value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   error?: string;
+  disabled?: boolean;
+  placeholder?: string;
   // ...
 };
 

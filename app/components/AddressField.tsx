@@ -4,9 +4,10 @@ import type { DadataAddress } from '../types';
 
 type AddressFieldProps = {
     label: string;
-    value?: DadataAddress; 
-    onChange?: (value: DadataAddress) => void;
+    value?: DadataAddress | null;
+    onChange?: (value: DadataAddress | null) => void;
     error?: string;
+    disabled?: boolean;
 };
 
 

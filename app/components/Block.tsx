@@ -1,6 +1,6 @@
 import {Personal} from '../components/Personal'
 import {Edo} from '../components/Edo'
-import type { AcceptType, ShowToast } from '../types';
+import type { AcceptType, ShowToast, Settings } from '../types';
 
 type BlockProps = {
     code: AcceptType;
@@ -9,7 +9,7 @@ type BlockProps = {
     onToggle: () => void;
     onToast: ShowToast;
     isSigned: boolean;
-    initData: JSON;
+    initData: Settings;
 };
 
 export function Block({code, name, isOpen, onToggle, onToast, isSigned, initData}: BlockProps) {

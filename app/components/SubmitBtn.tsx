@@ -6,7 +6,7 @@ type SubmitBtnProps = {
     agreeType: AcceptType;
     disabled?: boolean;
     showToast: ShowToast;
-    onClick: () => void;
+    onClick?: () => void;
 };
 export function SubmitBtn({agreeType, disabled = false, showToast, onClick}: SubmitBtnProps) {
     return (

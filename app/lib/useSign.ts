@@ -8,7 +8,7 @@ export function useSign(showToast: ShowToast) {
     const searchParams = useSearchParams();
     const key = searchParams.get('key');
 
-    const sign = (type: AcceptType, signData: JSON | null) => {
+    const sign = (type: AcceptType, signData: unknown | null) => {
         if (!type || !key) {
             showToast('Ссылка недействительна!', 'error');
             return;

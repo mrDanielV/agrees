@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Personal } from '../components/Personal';
 import { PopupProvider } from '../components/PopupContext';
+import type { Settings } from '../types';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 
 // useSign внутри дёргает useSearchParams из next/navigation — мокаем,
@@ -24,7 +25,7 @@ function renderPersonal(props: Partial<React.ComponentProps<typeof Personal>> = 
       <Personal
         onToast={vi.fn()}
         isSigned={false}
-        initData={{} as JSON}
+        initData={{} as Settings}
         {...props}
       />
     </PopupProvider>,

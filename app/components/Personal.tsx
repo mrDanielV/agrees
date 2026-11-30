@@ -5,7 +5,7 @@ import {DateField} from '../components/DateField'
 import {MaskedField} from '../components/MaskedField'
 import {AddressField} from '../components/AddressField'
 import { useForm, SubmitHandler, Controller } from 'react-hook-form';
-import type { ShowToast } from '../types';
+import type { ShowToast, Settings } from '../types';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {useSign} from '../lib/useSign'
@@ -13,7 +13,7 @@ import {useSign} from '../lib/useSign'
 type PersonalProps = {
     onToast: ShowToast;
     isSigned: boolean;
-    initData: JSON
+    initData: Settings;
 };
 
 const documentTypes = [
@@ -24,7 +24,7 @@ const documentTypes = [
 const personalSchema = z.object({
   lastName: z.string().min(2, 'Минимум 2 буквы').regex(/^[А-Яа-яЁё]+$/, 'Только кириллица'),
   firstName: z.string().min(2, 'Минимум 2 буквы').regex(/^[А-Яа-яЁё]+$/, 'Только кириллица'),
-  middleName: z.string().regex(/^[А-Яа-яЁё]+$/, 'Только кириллица').optional(), // отчество необязательно
+  middleName: z.string().regex(/^[А-Яа-яЁё]*$/, 'Только кириллица').optional().or(z.literal('')), // отчество необязательно
 
   // ДУЛ
   document: z.object({
@@ -57,7 +57,7 @@ const personalSchema = z.object({
     }),
     addressAdd: z.string().optional(),
 });
-type PersonalFormData = z.infer<typeof personalSchema>;
+type PersonalFormData = z.input<typeof personalSchema>;
 
 export function Personal({onToast, isSigned, initData}: PersonalProps) {
     const { sign } = useSign(onToast);
@@ -73,7 +73,7 @@ export function Personal({onToast, isSigned, initData}: PersonalProps) {
         mode: 'onTouched',
     });
   
-    const onSubmit: SubmitHandler<Inputs> = (data) => {
+    const onSubmit: SubmitHandler<PersonalFormData> = (data) => {
         //console.log('onSubmit', data);
         sign('personal', data);        
     };

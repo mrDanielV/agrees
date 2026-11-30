@@ -121,7 +121,7 @@ export function PopupCodeWin({onClose, showToast, setVerified, handleSign, type}
                             ${retryEnable
                                 ? 'border-primary bg-sber-green text-white hover:bg-sber-green focus:bg-sber-green hover:shadow-lg'
                                 : 'border-sber-green bg-gray-200 text-black cursor-not-allowed'}`}
-                        onClick={() => retryClick(type)}
+                        onClick={() => type && retryClick(type)}
                         disabled={!retryEnable}
                         >{retryEnable ? 'Отправить повторно' : 'Повторить через: ' + timeLabel + ' сек'}</button>
                 </div>

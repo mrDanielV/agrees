@@ -8,7 +8,7 @@ type DayPickerCmpProps = {
   onSelect: (date: Date | undefined) => void;
 };
 
-const isValidDate = (date) => {
+const isValidDate = (date: unknown) => {
   return (date instanceof Date) && !Number.isNaN(date.getTime())
 }
 
