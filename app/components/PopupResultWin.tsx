@@ -1,5 +1,3 @@
-//import {CodeInput} from '../components/CodeInput'
-
 type PopupResultWinProps = {
     onClose: () => void;
 };

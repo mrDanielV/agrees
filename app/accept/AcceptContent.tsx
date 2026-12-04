@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import {Block} from '../components/Block'
-import {PopupCodeWin} from '../components/PopupCodeWin'
-import {PopupResultWin} from '../components/PopupResultWin'
-import { usePopup } from '../components/PopupContext';
-import { Toast } from '../components/Toast';
-import { Spinner } from '../components/Spinner';
-import { getAgrees } from '../lib/api';
-import type { AcceptType, AgreesState, BlockItem, SettingsState, ToastData, ToastType } from '../types';
+import { Block } from '@/app/components/Block'
+import { PopupCodeWin } from '@/app/components/PopupCodeWin'
+import { PopupResultWin } from '@/app/components/PopupResultWin'
+import { usePopup } from '@/app/components/PopupContext';
+import { Toast } from '@/app/components/Toast';
+import { Spinner } from '@/app/components/Spinner';
+import { getAgrees } from '@/app/lib/api';
+import type { AcceptType, AgreesState, BlockItem, SettingsState, ToastData, ToastType } from '@/app/types';
 
 export default function AcceptContent() {
   const [openBlock, setOpenBlock] = useState<AcceptType | null>(null);

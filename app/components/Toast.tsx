@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { ToastType } from '../types';
+import type { ToastType } from '@/app/types';
 
 const DURATION = 2000;
 

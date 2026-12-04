@@ -1,6 +1,6 @@
 'use client';
 
-import type { AcceptType, ShowToast } from '../types';
+import type { AcceptType, ShowToast } from '@/app/types';
 
 type SubmitBtnProps = {
     agreeType: AcceptType;

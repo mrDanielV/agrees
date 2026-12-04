@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { IMaskInput } from 'react-imask';
-import { DayPickerCmp } from '../components/DayPickerCmp'
+import { DayPickerCmp } from '@/app/components/DayPickerCmp'
 import { parse } from 'date-fns';
 
 type DateFieldProps = {

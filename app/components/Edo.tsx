@@ -1,9 +1,8 @@
 import Image from 'next/image';
 
-
-import {SubmitBtn} from '../components/SubmitBtn'
-import {useSign} from '../lib/useSign'
-import type { ShowToast } from '../types';
+import {SubmitBtn} from '@/app/components/SubmitBtn'
+import {useSign} from '@/app/lib/useSign'
+import type { ShowToast } from '@/app/types';
 
 type EdoProps = {
     onToast: ShowToast;

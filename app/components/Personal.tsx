@@ -1,14 +1,14 @@
-import {SubmitBtn} from '../components/SubmitBtn'
-import {TextField} from '../components/TextField'
-import {SelectField} from '../components/SelectField'
-import {DateField} from '../components/DateField'
-import {MaskedField} from '../components/MaskedField'
-import {AddressField} from '../components/AddressField'
+import {SubmitBtn} from '@/app/components/SubmitBtn'
+import {TextField} from '@/app/components/TextField'
+import {SelectField} from '@/app/components/SelectField'
+import {DateField} from '@/app/components/DateField'
+import {MaskedField} from '@/app/components/MaskedField'
+import {AddressField} from '@/app/components/AddressField'
 import { useForm, SubmitHandler, Controller } from 'react-hook-form';
-import type { ShowToast, Settings } from '../types';
+import type { ShowToast, Settings } from '@/app/types';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {useSign} from '../lib/useSign'
+import {useSign} from '@/app/lib/useSign'
 
 type PersonalProps = {
     onToast: ShowToast;

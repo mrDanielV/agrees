@@ -1,6 +1,6 @@
-import {Personal} from '../components/Personal'
-import {Edo} from '../components/Edo'
-import type { AcceptType, ShowToast, Settings } from '../types';
+import {Personal} from '@/app/components/Personal'
+import {Edo} from '@/app/components/Edo'
+import type { AcceptType, ShowToast, Settings } from '@/app/types';
 
 type BlockProps = {
     code: AcceptType;

@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import AcceptContent from './AcceptContent'; 
+import AcceptContent from '@/app/accept/AcceptContent'; 
 
 export default function AcceptPage() {
   return (

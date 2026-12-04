@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
-import type { AcceptType } from '../types';
+import type { AcceptType } from '@/app/types';
 
 type PopupContextValue = {
     popupIsOpen: boolean;

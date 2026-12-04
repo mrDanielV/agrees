@@ -1,26 +1,23 @@
-'use client';
-
-if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
-  const { worker } = require('./mocks/browser');
-  worker.start();
-}
-
 import "./globals.css";
-import { Header } from './components/Header';
-import { Bottom } from './components/Bottom';
 import React from 'react'; 
-import { PopupProvider } from './components/PopupContext';
+import { Header } from '@/app/components/Header';
+import { Bottom } from '@/app/components/Bottom';
+import { PopupProvider } from '@/app/components/PopupContext';
+import { Providers } from '@/app/Providers';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-sber-gray">
-        <PopupProvider>
-          <Header />
-          {children}
+        <Providers>
+          <PopupProvider>
+            <Header />
+            {children}
           <Bottom />
         </PopupProvider>
+        </Providers>
       </body>
     </html>
   );
 }
+

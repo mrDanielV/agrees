@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Personal } from '../components/Personal';
-import { PopupProvider } from '../components/PopupContext';
-import type { Settings } from '../types';
+import { Personal } from '@/app/components/Personal';
+import { PopupProvider } from '@/app/components/PopupContext';
+import type { Settings } from '@/app/types';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 
 // useSign внутри дёргает useSearchParams из next/navigation — мокаем,

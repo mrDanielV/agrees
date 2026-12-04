@@ -1,4 +1,4 @@
-import type { AcceptType, Settings } from '../types';
+import type { AcceptType, Settings } from '@/app/types';
 
 export type ApiError = {
     code: string;

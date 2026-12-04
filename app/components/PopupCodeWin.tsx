@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import {CodeInput} from '../components/CodeInput'
+import {CodeInput} from '@/app/components/CodeInput'
 
-import { sendSign } from '../lib/api';
-import { checkCode } from '../lib/api';
-import type { AcceptType, ShowToast } from '../types';
+import { sendSign } from '@/app/lib/api';
+import { checkCode } from '@/app/lib/api';
+import type { AcceptType, ShowToast } from '@/app/types';
 
 type PopupCodeWinProps = {
     onClose: () => void;

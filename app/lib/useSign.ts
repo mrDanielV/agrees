@@ -1,7 +1,7 @@
 import { useSearchParams } from 'next/navigation';
-import { usePopup } from '../components/PopupContext';
-import { sendSign } from '../lib/api';
-import type { AcceptType, ShowToast } from '../types';
+import { usePopup } from '@/app/components/PopupContext';
+import { sendSign } from '@/app/lib/api';
+import type { AcceptType, ShowToast } from '@/app/types';
 
 export function useSign(showToast: ShowToast) {
     const { popupOpen } = usePopup();

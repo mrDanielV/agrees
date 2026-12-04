@@ -1,6 +1,6 @@
 import AsyncSelect from 'react-select/async';
 import { useMemo } from 'react';
-import type { DadataAddress } from '../types';
+import type { DadataAddress } from '@/app/types';
 
 type AddressFieldProps = {
     label: string;
